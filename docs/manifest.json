@@ -1,0 +1,9 @@
+{
+  "name": "Tadabbur Hub",
+  "short_name": "Tadabbur",
+  "description": "Koleksi Tadabbur Al-Quran Sunni dengan ringkasan teks dan transkrip mesra OKU pendengaran serta pembaca sibuk.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f8f6",
+  "theme_color": "#0f3d2e"
+}

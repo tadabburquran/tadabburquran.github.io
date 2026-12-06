@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tadabbur Hub | Koleksi Tadabbur Al-Quran Sunni</title>
+  <meta name="description" content="Indeks 114 Surah tadabbur Al-Quran daripada saluran Sunni terpilih, dilengkapi ringkasan teks untuk pembaca sibuk dan transkrip mesra OKU pendengaran.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#surah-grid">Langkau ke senarai surah</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand" aria-label="Tadabbur Hub Laman Utama">
+        <span class="brand-mark" aria-hidden="true">ت</span>
+        <span class="brand-name">Tadabbur Hub</span>
+      </a>
+      <nav class="header-actions" aria-label="Kawalan paparan">
+        <button type="button" id="btn-bookmarks" class="header-control" aria-pressed="false">
+          Simpanan (<span id="bookmark-count">0</span>)
+        </button>
+        <button type="button" id="btn-theme" class="header-control" aria-label="Tukar tema gelap atau cerah">
+          Mod Gelap
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="workspace-intro" aria-labelledby="page-title">
+      <div class="intro-row">
+        <div>
+          <h1 id="page-title">Indeks Tadabbur 114 Surah</h1>
+          <p class="intro-copy">
+            Koleksi tadabbur Al-Quran bebas gangguan daripada ProMedia Tajdid, Suara Sunnah, dan Firanda Andirja.
+            Dilengkapi ringkasan pantas untuk pembaca sibuk dan transkrip teks mesra OKU pendengaran.
+          </p>
+        </div>
+        <div class="coverage-summary" id="coverage-summary" aria-live="polite">
+          Memuatkan katalog...
+        </div>
+      </div>
+
+      <form class="filter-bar" role="search" onsubmit="return false;">
+        <div class="search-field">
+          <label for="search-input" class="sr-only">Cari surah, penceramah atau tajuk kuliah</label>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Cari surah (cth: Al-Kahfi, 56, Al-Waqiah) atau penceramah..."
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="filter-controls">
+          <label class="select-wrap">
+            <span class="sr-only">Status liputan</span>
+            <select id="filter-status">
+              <option value="all">Semua 114 surah</option>
+              <option value="covered" selected>Tersedia sahaja</option>
+              <option value="missing">Belum tersedia</option>
+            </select>
+          </label>
+
+          <label class="select-wrap">
+            <span class="sr-only">Saluran sumber</span>
+            <select id="filter-channel">
+              <option value="all">Semua saluran</option>
+              <option value="ProMedia Tajdid">ProMedia Tajdid</option>
+              <option value="Suara Sunnah">Suara Sunnah</option>
+              <option value="Firanda Andirja">Firanda Andirja</option>
+            </select>
+          </label>
+
+          <label class="select-wrap">
+            <span class="sr-only">Format kuliah</span>
+            <select id="filter-track">
+              <option value="all">Semua format</option>
+              <option value="track_1_playlist_gt10">Siri panjang (&gt;10 episod)</option>
+              <option value="track_3_medium_2to10">Siri sederhana (2-10 episod)</option>
+              <option value="track_2_standalone_gt60m">Kuliah tunggal (&gt;1 jam)</option>
+            </select>
+          </label>
+        </div>
+      </form>
+    </section>
+
+    <section aria-label="Senarai 114 Surah Al-Quran">
+      <div id="results-meta" class="results-meta" aria-live="polite"></div>
+      <div id="surah-grid" class="surah-grid" role="list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        Semua video dipaparkan melalui benaman rasmi YouTube (Option B) tanpa muat naik semula.
+        Hak cipta sepenuhnya milik saluran asal (ProMedia Tajdid, Suara Sunnah, Firanda Andirja Official).
+      </p>
+      <p class="footer-note">
+        Dihoskan secara terbuka di GitHub Pages untuk manfaat ummah, pembaca sibuk, dan komuniti OKU pendengaran.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Native Accessible Study Workspace Dialog -->
+  <dialog id="study-dialog" class="study-dialog" aria-labelledby="dialog-surah-title">
+    <div class="dialog-shell">
+      <header class="dialog-header">
+        <div class="dialog-title-group">
+          <span id="dialog-surah-num" class="dialog-num">001</span>
+          <div>
+            <h2 id="dialog-surah-title">Surah</h2>
+            <p id="dialog-surah-sub" class="dialog-sub"></p>
+          </div>
+        </div>
+        <div class="dialog-header-actions">
+          <button type="button" id="btn-save-surah" class="action-btn" aria-pressed="false">Simpan</button>
+          <button type="button" id="btn-share-surah" class="action-btn">Kongsi</button>
+          <button type="button" id="btn-close-dialog" class="close-btn" aria-label="Tutup tetingkap">Tutup</button>
+        </div>
+      </header>
+
+      <div class="dialog-body">
+        <div class="player-column">
+          <div id="player-stage" class="player-stage"></div>
+
+          <div class="episode-meta-bar">
+            <h3 id="active-episode-title" class="active-ep-title"></h3>
+            <div class="episode-links">
+              <span id="active-episode-duration" class="meta-text"></span>
+              <a id="active-episode-yt" href="#" target="_blank" rel="noopener noreferrer" class="ext-link">
+                Buka di YouTube
+              </a>
+            </div>
+          </div>
+
+          <div class="attribution-box">
+            <strong>Penafian &amp; Sumber Asal:</strong>
+            <span id="attribution-text"></span>
+          </div>
+
+          <div id="episode-list-wrap" class="episode-list-wrap">
+            <div class="episode-list-header">
+              <h3 id="episode-list-heading">Senarai Episod</h3>
+              <span id="episode-list-count" class="meta-text"></span>
+            </div>
+            <ul id="episode-list" class="episode-list"></ul>
+          </div>
+        </div>
+
+        <div class="reader-column">
+          <div class="reader-toolbar">
+            <div class="tabs" role="tablist" aria-label="Mod bacaan">
+              <button type="button" role="tab" id="tab-summary" aria-selected="true" aria-controls="panel-summary" class="tab-btn">
+                Ringkasan (Sibuk)
+              </button>
+              <button type="button" role="tab" id="tab-transcript" aria-selected="false" aria-controls="panel-transcript" class="tab-btn">
+                Transkrip (OKU Pendengaran)
+              </button>
+            </div>
+            <div class="font-controls" aria-label="Saiz teks bacaan">
+              <button type="button" id="btn-font-dec" class="font-btn" aria-label="Kecilkan teks">A-</button>
+              <button type="button" id="btn-font-inc" class="font-btn" aria-label="Besarkan teks">A+</button>
+            </div>
+          </div>
+
+          <div id="panel-summary" role="tabpanel" aria-labelledby="tab-summary" class="reader-panel"></div>
+          <div id="panel-transcript" role="tabpanel" aria-labelledby="tab-transcript" class="reader-panel" hidden></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
