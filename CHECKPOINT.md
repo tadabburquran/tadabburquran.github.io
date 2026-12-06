@@ -1,7 +1,8 @@
 # Checkpoint — Tadabbur Hub (Option B)
 
-**Saved:** 2026-12-06  
-**Status:** **108 / 108 cataloged Surahs** (94.7% of Quran, 100% of Juz Amma) now have **Busy-Mode Ringkasan + Deaf-Mode Timestamped Transkrip** ready! Web App MVP & Git repo updated.
+**Saved:** 2026-12-06 19:23 (+08:00)  
+**Git HEAD:** `main` (tagged `checkpoint-108-surahs`, clean working tree)  
+**Status:** **108 / 108 cataloged Surahs** (94.7% of Quran, 100% of Juz Amma) now have **Busy-Mode Ringkasan + Deaf-Mode Timestamped Transkrip** ready! Web App MVP & Git repo updated; no background servers running.
 
 ---
 
@@ -46,7 +47,7 @@
 ---
 
 ## Remaining Next Steps
-1. **Push to GitHub & Enable GitHub Pages:** Add your GitHub remote (`git remote add origin <repo-url> && git push -u origin main`) and enable Pages → GitHub Actions to publish live.
-2. **Batch-generate more Summaries & Transcripts:** Run `.venv/bin/python scripts/05_generate_summaries.py --surah <numbers> --workers 4` for additional popular Surahs (e.g., *Al-Fatihah*, *Al-Baqarah*, *Ar-Rahman*, *Al-Falaq*, *An-Nas*).
-3. **Fill the final 6 missing Surahs** (optional: `009`, `021`, `026`, `029`, `030`, `045` via a 4th Sunni channel).
+1. **Push to GitHub & Enable GitHub Pages:** Add your GitHub remote (`git remote add origin <repo-url> && git push -u origin main`) and enable **Settings → Pages → GitHub Actions** to publish live.
+2. **Fill the final 6 missing Surahs (optional):** Source `009 At-Taubah`, `021 Al-Anbiya'`, `026 Asy-Syu'ara'`, `029 Al-'Ankabut`, `030 Ar-Rum`, `045 Al-Jasiyah` (e.g., via a 4th Sunni channel) to reach 114 / 114.
+3. **Expand multi-episode summaries (optional):** Currently 108 / 108 cataloged Surahs have their flagship episode summarized (`107 / 1,028` episodes total). To summarize additional episodes for a specific Surah, run `.venv/bin/python scripts/05_generate_summaries.py --surah <num> --episodes-per-surah 0 --model gemini-3.5-flash-lite --workers 4`.
 4. **Send Permission / Attribution Outreach** to ProMedia Tajdid, Suara Sunnah, and Firanda Andirja Official.
