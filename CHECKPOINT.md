@@ -1,7 +1,7 @@
 # Checkpoint — Tadabbur Hub (Option B)
 
 **Saved:** 2026-12-06  
-**Status:** 108/114 Surahs deduplicated & chronologically sorted, Gemini Busy/Deaf Reader Pipeline live (5 flagship Surahs populated), Web App MVP updated & Git initialized.
+**Status:** **108 / 108 cataloged Surahs** (94.7% of Quran, 100% of Juz Amma) now have **Busy-Mode Ringkasan + Deaf-Mode Timestamped Transkrip** ready! Web App MVP & Git repo updated.
 
 ---
 
@@ -20,13 +20,8 @@
    - **Missing Surahs (only 6 remaining):** `009 At-Taubah`, `021 Al-Anbiya'`, `026 Asy-Syu'ara'`, `029 Al-'Ankabut`, `030 Ar-Rum`, `045 Al-Jasiyah` *(see `data/reports/extraction_results.md`)*.
 
 3. **Gemini Audio-Only Summary & Timestamped Transcript Pipeline (`scripts/05_generate_summaries.py`)**
-   - Uses `google-genai` (`gemini-4-hydrogen`) + ephemeral lowest-bitrate audio upload (temp audio + remote Gemini file auto-deleted immediately; zero media retained) with `--workers` parallel execution.
-   - **5 Flagship Surahs Populated** (`docs/data/summaries/` + `docs/data/transcripts/` + `docs/data/summaries_index.json`):
-     - `018 Al-Kahfi` (`d7hr_WJG9zM` — 23 segments + summary)
-     - `036 Yasin` (`GxTcCSCMF-4` — 22 segments + summary)
-     - `056 Al-Waqi'ah` (`DEOj9quppzU` — 22 segments + summary)
-     - `067 Al-Mulk` (`zRncHQytr2A` — 24 segments + summary)
-     - `112 Al-Ikhlas` (`1b3KDP8g4Dg` — 19 segments + summary)
+   - Uses `google-genai` (`gemini-4-hydrogen` / `gemini-3.5-flash-lite`) + ephemeral lowest-bitrate audio upload (temp audio + remote Gemini file auto-deleted immediately; zero media retained) with `--all-missing`, `--workers`, retries, and daily-quota stop guard.
+   - **108 / 108 Cataloged Surahs Populated** (**107 unique lecture files** in `docs/data/summaries/` + `docs/data/transcripts/` + `docs/data/summaries_index.json`, zero failures — 1 combined Juz Amma lecture covers 2 Surahs).
 
 4. **GitHub Pages Web App MVP (`docs/` + `.github/workflows/deploy.yml`)**
    - 114-Surah Grid with Arabic names, instant search, channel/format filters (including Juz Amma track), Bookmarks, Light/Dark mode, and `· Ringkasan & Transkrip` readiness indicator on cards.

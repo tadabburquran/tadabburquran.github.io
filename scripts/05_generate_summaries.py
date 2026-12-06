@@ -272,17 +272,31 @@ def generate_for_episode(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate Gemini summaries & timestamped transcripts for Tadabbur Hub.")
-    parser.add_argument("--surah", type=int, nargs="+", required=True, help="Surah number(s), e.g. --surah 18 36 56 67 112")
+    parser.add_argument("--surah", type=int, nargs="*", help="Surah number(s), e.g. --surah 18 36 56 67 112")
+    parser.add_argument("--all-missing", action="store_true", help="Process all cataloged Surahs that do not yet have any summary")
     parser.add_argument("--episodes-per-surah", type=int, default=1, help="Episodes to process per Surah (0 = all, default: 1)")
     parser.add_argument("--model", default="gemini-4-hydrogen", help="Gemini model ID (default: gemini-4-hydrogen)")
     parser.add_argument("--workers", type=int, default=1, help="Parallel worker threads (default: 1)")
+    parser.add_argument("--retries", type=int, default=2, help="Retries per episode on transient error (default: 2)")
     parser.add_argument("--overwrite", action="store_true", help="Regenerate even if files already exist")
     args = parser.parse_args()
 
     catalog = {c["surah_number"]: c for c in json.loads(CATALOG_PATH.read_text(encoding="utf-8"))}
 
+    if args.all_missing:
+        existing_summaries = {p.stem for p in SUMMARIES_DIR.glob("*.json")} if SUMMARIES_DIR.exists() else set()
+        target_surahs = [
+            s_num
+            for s_num, entry in sorted(catalog.items())
+            if not any(e["video_id"] in existing_summaries for e in entry["episodes"])
+        ]
+    elif args.surah:
+        target_surahs = args.surah
+    else:
+        parser.error("Provide either --surah <numbers> or --all-missing")
+
     jobs: list[tuple[dict, dict]] = []
-    for s_num in args.surah:
+    for s_num in target_surahs:
         entry = catalog.get(s_num)
         if not entry:
             print(f"[!] Surah {s_num:03d} not found in catalog, skipping.", flush=True)
@@ -293,39 +307,72 @@ def main() -> None:
         for ep in eps:
             jobs.append((entry, ep))
 
+    total_jobs = len(jobs)
+    done_counter = {"ok": 0, "err": 0, "done": 0}
+    counter_lock = threading.Lock()
+    quota_exhausted = threading.Event()
+    print(f"Queued {total_jobs} episode(s) across {len(target_surahs)} Surah(s) with {args.workers} worker(s) on {args.model}.", flush=True)
+
     def run_job(job: tuple[dict, dict]) -> bool:
+        if quota_exhausted.is_set():
+            return False
         entry, ep = job
         client = genai.Client()
-        print(f"\n=== Surah {entry['surah_number']:03d} {entry['surah_name']} ({entry['source_channel']}) ===", flush=True)
-        try:
-            ok = generate_for_episode(
-                client=client,
-                model=args.model,
-                surah_name=entry["surah_name"],
-                channel=entry["source_channel"],
-                ep=ep,
-                overwrite=args.overwrite,
-            )
-            if ok:
-                rebuild_index()
-            return ok
-        except Exception as exc:
-            print(f"  [ERR] Failed on {ep['video_id']}: {exc}", file=sys.stderr, flush=True)
-            return False
+        ok = False
+        last_err = None
+        for attempt in range(1, args.retries + 2):
+            if quota_exhausted.is_set():
+                return False
+            try:
+                ok = generate_for_episode(
+                    client=client,
+                    model=args.model,
+                    surah_name=entry["surah_name"],
+                    channel=entry["source_channel"],
+                    ep=ep,
+                    overwrite=args.overwrite,
+                )
+                last_err = None
+                break
+            except Exception as exc:
+                last_err = exc
+                msg = str(exc).lower()
+                if "requests per day" in msg or "daily" in msg and "429" in msg:
+                    print(f"  [STOP] Daily quota reached for {args.model}: {exc}", file=sys.stderr, flush=True)
+                    quota_exhausted.set()
+                    break
+                if attempt <= args.retries:
+                    wait_s = 15 * attempt if "429" in msg or "rate limit" in msg else 10 * attempt
+                    print(f"  [retry {attempt}/{args.retries}] S{entry['surah_number']:03d} {ep['video_id']} failed ({exc}); retrying in {wait_s}s...", file=sys.stderr, flush=True)
+                    time.sleep(wait_s)
 
-    processed = 0
+        if ok:
+            rebuild_index()
+        elif last_err is not None:
+            print(f"  [ERR] S{entry['surah_number']:03d} {ep['video_id']} failed permanently: {last_err}", file=sys.stderr, flush=True)
+
+        with counter_lock:
+            done_counter["done"] += 1
+            if ok:
+                done_counter["ok"] += 1
+            elif last_err is not None:
+                done_counter["err"] += 1
+            print(
+                f"  [progress {done_counter['done']}/{total_jobs}] S{entry['surah_number']:03d} {entry['surah_name']} "
+                f"(ok={done_counter['ok']}, err={done_counter['err']})",
+                flush=True,
+            )
+        return ok
+
     if args.workers > 1 and len(jobs) > 1:
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-            for ok in pool.map(run_job, jobs):
-                if ok:
-                    processed += 1
+            list(pool.map(run_job, jobs))
     else:
         for job in jobs:
-            if run_job(job):
-                processed += 1
+            run_job(job)
 
     rebuild_index()
-    print(f"\nCompleted. Newly generated: {processed}", flush=True)
+    print(f"\nCompleted. Newly generated: {done_counter['ok']} | Failed: {done_counter['err']}", flush=True)
 
 
 if __name__ == "__main__":
