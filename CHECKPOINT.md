@@ -1,8 +1,8 @@
 # Checkpoint — Tadabbur Hub (Option B)
 
-**Saved:** 2026-12-07 16:09 (+08:00)  
+**Saved:** 2026-12-07 16:38 (+08:00)  
 **Git HEAD:** `main` (clean working tree)  
-**Status:** **114 / 114 Surahs (100% of the Quran)** cataloged with **258** Busy-Mode Ringkasan + Deaf-Mode Timestamped Transkrip files (**135 / 135** Al-Baqarah, **12 / 12** Al-Mulk, plus flagship Episode 1 for every Surah). Pushed to GitHub Pages (`https://tadabburquran.github.io`); no background servers running.
+**Status:** **114 / 114 Surahs (100% of the Quran)** cataloged with **355** Busy-Mode Ringkasan + Deaf-Mode Timestamped Transkrip files (**100%** of Al-Fatihah, Al-Baqarah, Al-Kahfi, As-Sajdah, Yasin, Ar-Rahman, Al-Mulk, plus all 26 single-episode Surahs & flagship Episode 1 for every Surah). Pushed to GitHub Pages (`https://tadabburquran.github.io`); no background servers running.
 
 ---
 
@@ -20,7 +20,7 @@
 
 3. **Gemini Audio-Only Summary & Timestamped Transcript Pipeline (`scripts/05_generate_summaries.py`)**
    - Uses `google-genai` (`gemini-3.5-flash-lite` / `gemini-4-hydrogen`) + ephemeral lowest-bitrate audio upload (temp audio + remote Gemini file auto-deleted immediately; zero media retained).
-   - **258 Episodes Summarized & Transcribed** across **114 / 114 Surahs** (`docs/data/summaries/` + `docs/data/transcripts/` + `docs/data/summaries_index.json`, zero failures — including **135 / 135** Al-Baqarah and **12 / 12** Al-Mulk).
+   - **355 Episodes Summarized & Transcribed** across **114 / 114 Surahs** (`docs/data/summaries/` + `docs/data/transcripts/` + `docs/data/summaries_index.json`, zero failures — including **100%** of Al-Fatihah 17/17, Al-Baqarah 135/135, Al-Kahfi 46/46, As-Sajdah 11/11, Yasin 22/22, Ar-Rahman 6/6, and Al-Mulk 12/12).
 
 4. **GitHub Pages Web App (`docs/` + `.github/workflows/deploy.yml`)**
    - 114-Surah Grid with Arabic names, instant search, channel/format filters (including Abu Anas Madani), **Tadabbur Rawak** randomizer button, Bookmarks, Light/Dark mode, and `· Ringkasan & Transkrip` readiness indicator.
