@@ -212,13 +212,19 @@ async function loadReaderContent(entry, episode) {
     try {
       const res = await fetch(`./data/summaries/${vid}.json`);
       const sum = await res.json();
+      const extraNotes = (sum.additional_notes || []).filter((t) => String(t || "").trim());
       els.panelSummary.innerHTML = `
-        <h4>Ringkasan Pantas (${sum.reading_time_minutes || 2} minit bacaan)</h4>
+        <h4>Ringkasan Pantas (${sum.reading_time_minutes || 2} minit bacaan)${sum.verified ? ' <span class="ep-badge">Disahkan</span>' : ""}</h4>
         <ul>${(sum.tldr || []).map((t) => `<li>${t}</li>`).join("")}</ul>
         <h4>Pengajaran Utama</h4>
         <ul>${(sum.key_takeaways || []).map((t) => `<li>${t}</li>`).join("")}</ul>
         <h4>Amalan dan Refleksi</h4>
         <ul>${(sum.actionable_reflections || []).map((t) => `<li>${t}</li>`).join("")}</ul>
+        ${
+          extraNotes.length
+            ? `<h4>Nota Tambahan</h4><ul>${extraNotes.map((t) => `<li>${t}</li>`).join("")}</ul>`
+            : ""
+        }
       `;
     } catch {
       renderFallbackSummary(entry, episode);
