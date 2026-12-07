@@ -30,6 +30,7 @@ CHANNELS = [
     {"priority": 1, "slug": "promedia_tajdid", "name": "ProMedia Tajdid", "url": "https://www.youtube.com/@PROmediaTAJDIDofficial"},
     {"priority": 2, "slug": "suara_sunnah", "name": "Suara Sunnah", "url": "https://www.youtube.com/@suarasunnah"},
     {"priority": 3, "slug": "firanda_andirja", "name": "Firanda Andirja", "url": "https://www.youtube.com/@FirandaAndirjaOfficial"},
+    {"priority": 4, "slug": "abu_anas_madani", "name": "Abu Anas Madani", "url": "https://www.youtube.com/channel/UCGT4PFIcawWxaBcjH8JY4Vw"},
 ]
 
 MIN_SERIES_EPISODE_SEC = 40 * 60       # > 40 mins (2400s)
@@ -175,7 +176,7 @@ def collect_candidates() -> tuple[list[dict], dict]:
                 continue
 
             title_surahs = detect_surahs(pl_title)
-            if len(title_surahs) == 1:
+            if len(title_surahs) == 1 and not any(sep in pl_title for sep in (",", "&")):
                 grouped = {title_surahs[0]: [e for e in eps if not is_excluded(e.get("title", ""))]}
             else:
                 grouped = defaultdict(list)
@@ -451,7 +452,7 @@ def write_outputs(catalog: list[dict], skipped: list[dict], stats: dict) -> None
     lines = [
         "# Option B — Final Crawling & Extraction Report (With Suara Sunnah Streams + Medium Series Merged)",
         "",
-        "**Deduplication Policy:** Option 1A — Fixed Channel Priority (`1. ProMedia Tajdid` → `2. Suara Sunnah` → `3. Firanda Andirja`)  ",
+        "**Deduplication Policy:** Option 1A — Fixed Channel Priority (`1. ProMedia Tajdid` → `2. Suara Sunnah` → `3. Firanda Andirja` → `4. Abu Anas Madani`)  ",
         "**Criteria:** Track 1 (`> 10` vids, `> 40m`) + Track 3 Medium Series (`2–10` vids, `> 40m`) + Track 2 Standalone (`> 60m`) | **Zero Duplicate Surahs**",
         "",
         "---",
@@ -462,7 +463,7 @@ def write_outputs(catalog: list[dict], skipped: list[dict], stats: dict) -> None
         f"- **Total Qualifying Episodes:** **{total_episodes}** videos",
         f"- **Total Audio/Lecture Runtime:** **{fmt_duration(total_seconds)}**",
         f"- **By Track:** Series (`>10` vids, `>40m`): **{by_track['track_1_playlist_gt10']}** | Medium Series (`2–10` vids, `>40m`): **{by_track['track_3_medium_2to10']}** | Standalone (`>60m`): **{by_track['track_2_standalone_gt60m']}** | Short Juz Amma (`>=25m`): **{by_track['track_4_short_juz_amma']}**",
-        f"- **By Channel Winner:** ProMedia Tajdid: **{by_channel['ProMedia Tajdid']}** | Suara Sunnah: **{by_channel['Suara Sunnah']}** | Firanda Andirja: **{by_channel['Firanda Andirja']}**",
+        f"- **By Channel Winner:** ProMedia Tajdid: **{by_channel['ProMedia Tajdid']}** | Suara Sunnah: **{by_channel['Suara Sunnah']}** | Firanda Andirja: **{by_channel['Firanda Andirja']}** | Abu Anas Madani: **{by_channel['Abu Anas Madani']}**",
         f"- **Duplicates Filtered Out:** **{len(skipped)}** (archived in `data/reports/skipped_duplicates.json`)",
         "",
         "### Crawl Volume by Channel",

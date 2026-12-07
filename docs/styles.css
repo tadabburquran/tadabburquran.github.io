@@ -635,6 +635,42 @@ a:focus-visible {
   font-weight: 600;
 }
 
+.ep-meta-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.ep-badge {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.jump-summary-btn {
+  margin-top: 0.75rem;
+  appearance: none;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.95rem;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.jump-summary-btn:hover {
+  background: var(--accent-hover);
+}
+
 /* Reader Column (Busy & Deaf Modes) */
 .reader-column {
   display: flex;

@@ -169,8 +169,8 @@ def detect_surahs(text: str) -> list[int]:
         for alias in aliases:
             escaped = re.escape(alias)
             if strict_only:
-                # Must appear right after surah/surat/tafsir/tadabbur (optionally with a word or punctuation)
-                pat = rf"\b(surah|surat|tafsir|tafseer|tadabbur|tadabur)\s+(?:surah\s+|surat\s+)?{escaped}\b"
+                # Must appear right after surah/surat/tafsir/tadabbur (or AAM YYYY series prefix)
+                pat = rf"\b(surah|surat|tafsir|tafseer|tadabbur|tadabur|aam\s+\d{{4}})\s+(?:surah\s+|surat\s+)?{escaped}\b"
                 if re.search(pat, norm):
                     matched = True
                     break

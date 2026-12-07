@@ -22,6 +22,7 @@ const els = {
   filterStatus: document.getElementById("filter-status"),
   filterChannel: document.getElementById("filter-channel"),
   filterTrack: document.getElementById("filter-track"),
+  btnRandom: document.getElementById("btn-random"),
   btnBookmarks: document.getElementById("btn-bookmarks"),
   bookmarkCount: document.getElementById("bookmark-count"),
   btnTheme: document.getElementById("btn-theme"),
@@ -253,18 +254,28 @@ async function loadReaderContent(entry, episode) {
 }
 
 function renderFallbackSummary(entry, episode) {
+  const readyIdx = entry.episodes.findIndex((e) => state.summariesIndex.summaries.includes(e.video_id));
+  const hasOtherSummary = readyIdx >= 0 && entry.episodes[readyIdx].video_id !== episode.video_id;
   els.panelSummary.innerHTML = `
     <div class="empty-state">
-      <h4>Ringkasan teks dalam giliran penjanaan</h4>
+      <h4>Ringkasan episod ini sedang disusun</h4>
       <p>
         Kuliah <strong>${episode.title}</strong> (${fmtDuration(episode.duration_seconds)}) daripada
-        <strong>${entry.source_channel}</strong> belum mempunyai ringkasan teks yang disahkan.
+        <strong>${entry.source_channel}</strong> boleh ditonton terus pada pemain video di sebelah.
       </p>
-      <p>
-        Jalankan skrip <code>scripts/05_generate_summaries.py --surah ${entry.surah_number}</code> untuk menjana ringkasan dan transkrip berstempel masa bagi episod ini.
-      </p>
+      ${
+        hasOtherSummary
+          ? `<p>Ringkasan dan transkrip penuh tersedia untuk Episod ${readyIdx + 1} surah ini.</p>
+             <button type="button" class="jump-summary-btn" id="btn-jump-ready-ep">
+               Lihat Ringkasan &amp; Transkrip Episod ${readyIdx + 1}
+             </button>`
+          : `<p>Ringkasan teks dan transkrip berstempel masa akan dikemas kini tidak lama lagi.</p>`
+      }
     </div>
   `;
+  if (hasOtherSummary) {
+    document.getElementById("btn-jump-ready-ep")?.addEventListener("click", () => selectEpisode(readyIdx));
+  }
 }
 
 function renderFallbackTranscript(episode) {
@@ -319,9 +330,13 @@ function openSurah(surahNumber) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "episode-item-btn";
+    const epHasSummary = state.summariesIndex.summaries.includes(ep.video_id);
     btn.innerHTML = `
       <span>${idx + 1}. ${ep.title}</span>
-      <span class="meta-text">${fmtDuration(ep.duration_seconds)}</span>
+      <span class="ep-meta-right">
+        ${epHasSummary ? `<span class="ep-badge">Ringkasan</span>` : ""}
+        <span class="meta-text">${fmtDuration(ep.duration_seconds)}</span>
+      </span>
     `;
     btn.addEventListener("click", () => selectEpisode(idx));
     li.appendChild(btn);
@@ -353,6 +368,13 @@ function bindEvents() {
   els.filterStatus.addEventListener("change", renderGrid);
   els.filterChannel.addEventListener("change", renderGrid);
   els.filterTrack.addEventListener("change", renderGrid);
+
+  els.btnRandom?.addEventListener("click", () => {
+    const covered = [...state.catalogBySurah.keys()];
+    if (!covered.length) return;
+    const pick = covered[Math.floor(Math.random() * covered.length)];
+    openSurah(pick);
+  });
 
   els.btnBookmarks.addEventListener("click", () => {
     state.bookmarksOnly = !state.bookmarksOnly;
@@ -424,14 +446,19 @@ async function init() {
 
   let totalEpisodes = 0;
   let totalSeconds = 0;
+  let surahsWithSummary = 0;
   for (const item of catalog) {
     state.catalogBySurah.set(item.surah_number, item);
     totalEpisodes += item.episode_count;
     totalSeconds += item.total_duration_seconds;
+    if (item.episodes.some((e) => state.summariesIndex.summaries.includes(e.video_id))) {
+      surahsWithSummary += 1;
+    }
   }
 
   els.coverageSummary.innerHTML = `
-    <strong>${catalog.length} / 114</strong> surah tersedia ·
+    <strong>${catalog.length} / 114</strong> surah ·
+    <strong>${surahsWithSummary} / 114</strong> ringkasan &amp; transkrip ·
     <strong>${totalEpisodes}</strong> episod ·
     <strong>${fmtDuration(totalSeconds)}</strong> jumlah kuliah
   `;

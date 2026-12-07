@@ -1,18 +1,18 @@
 # Option B — Final Crawling & Extraction Report (With Suara Sunnah Streams + Medium Series Merged)
 
-**Deduplication Policy:** Option 1A — Fixed Channel Priority (`1. ProMedia Tajdid` → `2. Suara Sunnah` → `3. Firanda Andirja`)  
+**Deduplication Policy:** Option 1A — Fixed Channel Priority (`1. ProMedia Tajdid` → `2. Suara Sunnah` → `3. Firanda Andirja` → `4. Abu Anas Madani`)  
 **Criteria:** Track 1 (`> 10` vids, `> 40m`) + Track 3 Medium Series (`2–10` vids, `> 40m`) + Track 2 Standalone (`> 60m`) | **Zero Duplicate Surahs**
 
 ---
 
 ## 1. Executive Summary
 
-- **Unique Surahs Covered:** **108 / 114**
-- **Total Qualifying Episodes:** **1028** videos
-- **Total Audio/Lecture Runtime:** **969h 47m**
-- **By Track:** Series (`>10` vids, `>40m`): **18** | Medium Series (`2–10` vids, `>40m`): **64** | Standalone (`>60m`): **14** | Short Juz Amma (`>=25m`): **12**
-- **By Channel Winner:** ProMedia Tajdid: **84** | Suara Sunnah: **0** | Firanda Andirja: **24**
-- **Duplicates Filtered Out:** **843** (archived in `data/reports/skipped_duplicates.json`)
+- **Unique Surahs Covered:** **114 / 114**
+- **Total Qualifying Episodes:** **1139** videos
+- **Total Audio/Lecture Runtime:** **1073h 41m**
+- **By Track:** Series (`>10` vids, `>40m`): **23** | Medium Series (`2–10` vids, `>40m`): **65** | Standalone (`>60m`): **14** | Short Juz Amma (`>=25m`): **12**
+- **By Channel Winner:** ProMedia Tajdid: **84** | Suara Sunnah: **0** | Firanda Andirja: **24** | Abu Anas Madani: **6**
+- **Duplicates Filtered Out:** **855** (archived in `data/reports/skipped_duplicates.json`)
 
 ### Crawl Volume by Channel
 
@@ -21,6 +21,7 @@
 | ProMedia Tajdid | 33 | 15490 | 0 | 25 | 88 | 537 | 43 |
 | Suara Sunnah | 0 | 2801 | 2936 | 0 | 0 | 4 | 5 |
 | Firanda Andirja | 21 | 3864 | 0 | 11 | 42 | 154 | 35 |
+| Abu Anas Madani | 5 | 0 | 0 | 12 | 5 | 1 | 0 |
 
 ---
 
@@ -36,6 +37,7 @@
 | 006 | **Al-An'am** | ProMedia Tajdid | Series (>10) | 55 (55) | 56h 15m | [Tadabbur Surah Al-An'am_ UAH](https://www.youtube.com/playlist?list=PLv_xoi4FGsu-WLqW6GsPt3fkjWwdyiugA) |
 | 007 | **Al-A'raf** | ProMedia Tajdid | Series (>10) | 45 (40) | 39h 22m | [Tadabbur Al-Quran](https://www.youtube.com/playlist?list=PLv_xoi4FGsu9dyJ3vparHwebrkFtWA48m) |
 | 008 | **Al-Anfal** | ProMedia Tajdid | Series (>10) | 17 (14) | 14h 32m | [Tadabbur Al-Quran](https://www.youtube.com/playlist?list=PLv_xoi4FGsu9dyJ3vparHwebrkFtWA48m) |
+| 009 | **At-Taubah** | Abu Anas Madani | Series (>10) | 25 (25) | 18h 17m | [Surah Al-Anfal & At-Taubah.](https://www.youtube.com/playlist?list=PLC16EIfOI4LD1OG_wrH6vqjAB4pMQoQ7R) |
 | 010 | **Yunus** | ProMedia Tajdid | Series (>10) | 23 (15) | 17h 17m | [Tadabbur Al-Quran](https://www.youtube.com/playlist?list=PLv_xoi4FGsu9dyJ3vparHwebrkFtWA48m) |
 | 011 | **Hud** | ProMedia Tajdid | Series (>10) | 26 (21) | 19h 03m | [Tadabbur Al-Quran](https://www.youtube.com/playlist?list=PLv_xoi4FGsu9dyJ3vparHwebrkFtWA48m) |
 | 012 | **Yusuf** | ProMedia Tajdid | Series (>10) | 26 (14) | 17h 21m | [Tadabbur Al-Quran](https://www.youtube.com/playlist?list=PLv_xoi4FGsu9dyJ3vparHwebrkFtWA48m) |
@@ -47,12 +49,16 @@
 | 018 | **Al-Kahfi** | ProMedia Tajdid | Series (>10) | 46 (46) | 45h 57m | [Siri Tadabbur Surah Al-Kahfi (ProMedia Tajdid)](https://www.youtube.com/@PROmediaTAJDIDofficial/videos) |
 | 019 | **Maryam** | ProMedia Tajdid | Medium (2–10) | 6 (6) | 4h 43m | [Tadabbur Al-Quran](https://www.youtube.com/playlist?list=PLv_xoi4FGsu9dyJ3vparHwebrkFtWA48m) |
 | 020 | **Taha** | ProMedia Tajdid | Standalone (>1h) | 1 (1) | 1h 01m | [19-06-2017 Ustaz Halim Hassan: Tafsir Surah Toha](https://www.youtube.com/watch?v=zjpkl70MA_Q) |
+| 021 | **Al-Anbiya'** | Abu Anas Madani | Series (>10) | 31 (31) | 27h 00m | [Maryam, Taha, Al-Anbiya' & Al-Haj..](https://www.youtube.com/playlist?list=PLC16EIfOI4LBLrL9PlRTTVZq8jr5JGUz5) |
 | 022 | **Al-Hajj** | ProMedia Tajdid | Medium (2–10) | 4 (4) | 2h 49m | [Siri Tadabbur Surah Al-Hajj (ProMedia Tajdid)](https://www.youtube.com/@PROmediaTAJDIDofficial/videos) |
 | 023 | **Al-Mu'minun** | ProMedia Tajdid | Medium (2–10) | 4 (4) | 2h 56m | [Siri Tadabbur Surah Al-Mu'minun (ProMedia Tajdid)](https://www.youtube.com/@PROmediaTAJDIDofficial/videos) |
 | 024 | **An-Nur** | ProMedia Tajdid | Medium (2–10) | 5 (5) | 4h 04m | [Siri Tadabbur Surah An-Nur (ProMedia Tajdid)](https://www.youtube.com/@PROmediaTAJDIDofficial/videos) |
 | 025 | **Al-Furqan** | ProMedia Tajdid | Medium (2–10) | 10 (10) | 9h 38m | [Siri Tadabbur Surah Al-Furqan (ProMedia Tajdid)](https://www.youtube.com/@PROmediaTAJDIDofficial/videos) |
+| 026 | **Asy-Syu'ara'** | Abu Anas Madani | Series (>10) | 17 (17) | 18h 34m | [Surah Asy-Syu'ara, An-Namli, Al-Qasas & Al-Ankabut.](https://www.youtube.com/playlist?list=PLC16EIfOI4LDZbdnMcrYLrCpZvuOW0GUa) |
 | 027 | **An-Naml** | Firanda Andirja | Medium (2–10) | 9 (9) | 8h 35m | [Tafsir Juz 19-20](https://www.youtube.com/playlist?list=PLXHX25swM0h9RNGkF-XU7aRGWnEY_iJ2H) |
 | 028 | **Al-Qasas** | Firanda Andirja | Medium (2–10) | 5 (5) | 4h 54m | [Tafsir Juz 19-20](https://www.youtube.com/playlist?list=PLXHX25swM0h9RNGkF-XU7aRGWnEY_iJ2H) |
+| 029 | **Al-'Ankabut** | Abu Anas Madani | Series (>10) | 15 (15) | 17h 30m | [Surah Asy-Syu'ara, An-Namli, Al-Qasas & Al-Ankabut.](https://www.youtube.com/playlist?list=PLC16EIfOI4LDZbdnMcrYLrCpZvuOW0GUa) |
+| 030 | **Ar-Rum** | Abu Anas Madani | Series (>10) | 14 (14) | 14h 24m | [Surah Ar-Rum, Luqman, Sajdah & Ahzab.](https://www.youtube.com/playlist?list=PLC16EIfOI4LBClNO4hC9vEdrv-BAPJGZ-) |
 | 031 | **Luqman** | Firanda Andirja | Medium (2–10) | 5 (5) | 3h 53m | [Tafsir Juz 21](https://www.youtube.com/playlist?list=PLXHX25swM0h9i96DjSk4SiXDFvrfG-t4M) |
 | 032 | **As-Sajdah** | ProMedia Tajdid | Series (>10) | 11 (11) | 9h 12m | [Tadabbur Surah As-Sajdah_UAH](https://www.youtube.com/playlist?list=PLv_xoi4FGsu81-F1zhAFTx27ONsh69jP7) |
 | 033 | **Al-Ahzab** | Firanda Andirja | Series (>10) | 12 (11) | 9h 09m | [Tafsir Juz 21](https://www.youtube.com/playlist?list=PLXHX25swM0h9i96DjSk4SiXDFvrfG-t4M) |
@@ -67,6 +73,7 @@
 | 042 | **Asy-Syura** | ProMedia Tajdid | Medium (2–10) | 3 (3) | 2h 36m | [Siri Tadabbur Surah Asy-Syura (ProMedia Tajdid)](https://www.youtube.com/@PROmediaTAJDIDofficial/videos) |
 | 043 | **Az-Zukhruf** | ProMedia Tajdid | Medium (2–10) | 6 (6) | 4h 49m | [Siri Tadabbur Surah Az-Zukhruf (ProMedia Tajdid)](https://www.youtube.com/@PROmediaTAJDIDofficial/videos) |
 | 044 | **Ad-Dukhan** | Firanda Andirja | Medium (2–10) | 5 (5) | 4h 22m | [Tafsir Juz 25](https://www.youtube.com/playlist?list=PLXHX25swM0h_OHO17Xz71C5fBMyzV5VI4) |
+| 045 | **Al-Jasiyah** | Abu Anas Madani | Medium (2–10) | 9 (9) | 8h 06m | [Surah Asy-Syura, Az-Zukhruf, Ad-Dukhan & Al-Jathiah.](https://www.youtube.com/playlist?list=PLC16EIfOI4LBSGLBkWrpkMXp4Q07xus9f) |
 | 046 | **Al-Ahqaf** | Firanda Andirja | Medium (2–10) | 7 (7) | 6h 38m | [Tafsir Juz 26](https://www.youtube.com/playlist?list=PLXHX25swM0h9t0rkb5YvT8Qho6yT1fMR8) |
 | 047 | **Muhammad** | Firanda Andirja | Standalone (>1h) | 1 (1) | 1h 05m | [Tafsir Juz 26 — Tafsir Surat Muhammad Ayat 1-6 - Ustadz Dr. Firanda Andirja, M.A.](https://www.youtube.com/watch?v=FbYE9eRLE3c) |
 | 048 | **Al-Fath** | Firanda Andirja | Medium (2–10) | 5 (5) | 4h 32m | [Tafsir Juz 26](https://www.youtube.com/playlist?list=PLXHX25swM0h9t0rkb5YvT8Qho6yT1fMR8) |
@@ -139,6 +146,6 @@
 
 ---
 
-## 3. Missing Surahs (6 / 114 Remaining)
+## 3. Missing Surahs (0 / 114 Remaining)
 
-`009 At-Taubah`, `021 Al-Anbiya'`, `026 Asy-Syu'ara'`, `029 Al-'Ankabut`, `030 Ar-Rum`, `045 Al-Jasiyah`
+None — all 114 Surahs covered!

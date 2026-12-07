@@ -4202,6 +4202,17 @@
     "reason": "Duplicate Surah 008 (Al-Anfal) already claimed by ProMedia Tajdid"
   },
   {
+    "surah_number": 8,
+    "surah_name": "Al-Anfal",
+    "skipped_channel": "Abu Anas Madani",
+    "skipped_track": "track_3_medium_2to10",
+    "skipped_title": "Surah Al-Anfal & At-Taubah.",
+    "skipped_url": "https://www.youtube.com/playlist?list=PLC16EIfOI4LD1OG_wrH6vqjAB4pMQoQ7R",
+    "kept_channel": "ProMedia Tajdid",
+    "kept_track": "track_1_playlist_gt10",
+    "reason": "Duplicate Surah 008 (Al-Anfal) already claimed by ProMedia Tajdid"
+  },
+  {
     "surah_number": 10,
     "surah_name": "Yunus",
     "skipped_channel": "ProMedia Tajdid",
@@ -4906,6 +4917,17 @@
     "reason": "Duplicate Surah 017 (Al-Isra') already claimed by ProMedia Tajdid"
   },
   {
+    "surah_number": 17,
+    "surah_name": "Al-Isra'",
+    "skipped_channel": "Abu Anas Madani",
+    "skipped_track": "track_2_standalone_gt60m",
+    "skipped_title": "Surah Asy-Syu'ara, An-Namli, Al-Qasas & Al-Ankabut. — AAM 2021 Al-Qasas (16) [76-78]; Qarun; Jutawan Bani Israil Yang Sombong Dan 5 Nasihat Disampaikan.",
+    "skipped_url": "https://www.youtube.com/watch?v=7pSFqVmJS28",
+    "kept_channel": "ProMedia Tajdid",
+    "kept_track": "track_1_playlist_gt10",
+    "reason": "Duplicate Surah 017 (Al-Isra') already claimed by ProMedia Tajdid"
+  },
+  {
     "surah_number": 18,
     "surah_name": "Al-Kahfi",
     "skipped_channel": "ProMedia Tajdid",
@@ -5445,6 +5467,17 @@
     "reason": "Duplicate Surah 019 (Maryam) already claimed by ProMedia Tajdid"
   },
   {
+    "surah_number": 19,
+    "surah_name": "Maryam",
+    "skipped_channel": "Abu Anas Madani",
+    "skipped_track": "track_1_playlist_gt10",
+    "skipped_title": "Maryam, Taha, Al-Anbiya' & Al-Haj..",
+    "skipped_url": "https://www.youtube.com/playlist?list=PLC16EIfOI4LBLrL9PlRTTVZq8jr5JGUz5",
+    "kept_channel": "ProMedia Tajdid",
+    "kept_track": "track_3_medium_2to10",
+    "reason": "Duplicate Surah 019 (Maryam) already claimed by ProMedia Tajdid"
+  },
+  {
     "surah_number": 20,
     "surah_name": "Taha",
     "skipped_channel": "Firanda Andirja",
@@ -5476,6 +5509,28 @@
     "kept_channel": "ProMedia Tajdid",
     "kept_track": "track_2_standalone_gt60m",
     "reason": "Duplicate Surah 020 (Taha) already claimed by ProMedia Tajdid"
+  },
+  {
+    "surah_number": 20,
+    "surah_name": "Taha",
+    "skipped_channel": "Abu Anas Madani",
+    "skipped_track": "track_1_playlist_gt10",
+    "skipped_title": "Maryam, Taha, Al-Anbiya' & Al-Haj..",
+    "skipped_url": "https://www.youtube.com/playlist?list=PLC16EIfOI4LBLrL9PlRTTVZq8jr5JGUz5",
+    "kept_channel": "ProMedia Tajdid",
+    "kept_track": "track_2_standalone_gt60m",
+    "reason": "Duplicate Surah 020 (Taha) already claimed by ProMedia Tajdid"
+  },
+  {
+    "surah_number": 22,
+    "surah_name": "Al-Hajj",
+    "skipped_channel": "Abu Anas Madani",
+    "skipped_track": "track_1_playlist_gt10",
+    "skipped_title": "Maryam, Taha, Al-Anbiya' & Al-Haj..",
+    "skipped_url": "https://www.youtube.com/playlist?list=PLC16EIfOI4LBLrL9PlRTTVZq8jr5JGUz5",
+    "kept_channel": "ProMedia Tajdid",
+    "kept_track": "track_3_medium_2to10",
+    "reason": "Duplicate Surah 022 (Al-Hajj) already claimed by ProMedia Tajdid"
   },
   {
     "surah_number": 23,
@@ -5709,6 +5764,28 @@
     "reason": "Duplicate Surah 028 (Al-Qasas) already claimed by Firanda Andirja"
   },
   {
+    "surah_number": 28,
+    "surah_name": "Al-Qasas",
+    "skipped_channel": "Abu Anas Madani",
+    "skipped_track": "track_1_playlist_gt10",
+    "skipped_title": "Surah Asy-Syu'ara, An-Namli, Al-Qasas & Al-Ankabut.",
+    "skipped_url": "https://www.youtube.com/playlist?list=PLC16EIfOI4LDZbdnMcrYLrCpZvuOW0GUa",
+    "kept_channel": "Firanda Andirja",
+    "kept_track": "track_3_medium_2to10",
+    "reason": "Duplicate Surah 028 (Al-Qasas) already claimed by Firanda Andirja"
+  },
+  {
+    "surah_number": 31,
+    "surah_name": "Luqman",
+    "skipped_channel": "Abu Anas Madani",
+    "skipped_track": "track_3_medium_2to10",
+    "skipped_title": "Surah Ar-Rum, Luqman, Sajdah & Ahzab.",
+    "skipped_url": "https://www.youtube.com/playlist?list=PLC16EIfOI4LBClNO4hC9vEdrv-BAPJGZ-",
+    "kept_channel": "Firanda Andirja",
+    "kept_track": "track_3_medium_2to10",
+    "reason": "Duplicate Surah 031 (Luqman) already claimed by Firanda Andirja"
+  },
+  {
     "surah_number": 32,
     "surah_name": "As-Sajdah",
     "skipped_channel": "Firanda Andirja",
@@ -5718,6 +5795,28 @@
     "kept_channel": "ProMedia Tajdid",
     "kept_track": "track_1_playlist_gt10",
     "reason": "Duplicate Surah 032 (As-Sajdah) already claimed by ProMedia Tajdid"
+  },
+  {
+    "surah_number": 32,
+    "surah_name": "As-Sajdah",
+    "skipped_channel": "Abu Anas Madani",
+    "skipped_track": "track_3_medium_2to10",
+    "skipped_title": "Surah Ar-Rum, Luqman, Sajdah & Ahzab.",
+    "skipped_url": "https://www.youtube.com/playlist?list=PLC16EIfOI4LBClNO4hC9vEdrv-BAPJGZ-",
+    "kept_channel": "ProMedia Tajdid",
+    "kept_track": "track_1_playlist_gt10",
+    "reason": "Duplicate Surah 032 (As-Sajdah) already claimed by ProMedia Tajdid"
+  },
+  {
+    "surah_number": 33,
+    "surah_name": "Al-Ahzab",
+    "skipped_channel": "Abu Anas Madani",
+    "skipped_track": "track_1_playlist_gt10",
+    "skipped_title": "Surah Ar-Rum, Luqman, Sajdah & Ahzab.",
+    "skipped_url": "https://www.youtube.com/playlist?list=PLC16EIfOI4LBClNO4hC9vEdrv-BAPJGZ-",
+    "kept_channel": "Firanda Andirja",
+    "kept_track": "track_1_playlist_gt10",
+    "reason": "Duplicate Surah 033 (Al-Ahzab) already claimed by Firanda Andirja"
   },
   {
     "surah_number": 36,
@@ -6070,6 +6169,39 @@
     "kept_channel": "ProMedia Tajdid",
     "kept_track": "track_1_playlist_gt10",
     "reason": "Duplicate Surah 040 (Ghafir) already claimed by ProMedia Tajdid"
+  },
+  {
+    "surah_number": 42,
+    "surah_name": "Asy-Syura",
+    "skipped_channel": "Abu Anas Madani",
+    "skipped_track": "track_1_playlist_gt10",
+    "skipped_title": "Surah Asy-Syura, Az-Zukhruf, Ad-Dukhan & Al-Jathiah.",
+    "skipped_url": "https://www.youtube.com/playlist?list=PLC16EIfOI4LBSGLBkWrpkMXp4Q07xus9f",
+    "kept_channel": "ProMedia Tajdid",
+    "kept_track": "track_3_medium_2to10",
+    "reason": "Duplicate Surah 042 (Asy-Syura) already claimed by ProMedia Tajdid"
+  },
+  {
+    "surah_number": 43,
+    "surah_name": "Az-Zukhruf",
+    "skipped_channel": "Abu Anas Madani",
+    "skipped_track": "track_1_playlist_gt10",
+    "skipped_title": "Surah Asy-Syura, Az-Zukhruf, Ad-Dukhan & Al-Jathiah.",
+    "skipped_url": "https://www.youtube.com/playlist?list=PLC16EIfOI4LBSGLBkWrpkMXp4Q07xus9f",
+    "kept_channel": "ProMedia Tajdid",
+    "kept_track": "track_3_medium_2to10",
+    "reason": "Duplicate Surah 043 (Az-Zukhruf) already claimed by ProMedia Tajdid"
+  },
+  {
+    "surah_number": 44,
+    "surah_name": "Ad-Dukhan",
+    "skipped_channel": "Abu Anas Madani",
+    "skipped_track": "track_3_medium_2to10",
+    "skipped_title": "Surah Asy-Syura, Az-Zukhruf, Ad-Dukhan & Al-Jathiah.",
+    "skipped_url": "https://www.youtube.com/playlist?list=PLC16EIfOI4LBSGLBkWrpkMXp4Q07xus9f",
+    "kept_channel": "Firanda Andirja",
+    "kept_track": "track_3_medium_2to10",
+    "reason": "Duplicate Surah 044 (Ad-Dukhan) already claimed by Firanda Andirja"
   },
   {
     "surah_number": 46,
