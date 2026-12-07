@@ -222,6 +222,7 @@ def generate_for_episode(
                     "mime_type": "application/json",
                     "schema": FullLectureOutput.model_json_schema(),
                 },
+                timeout=300.0,
             )
     finally:
         if uploaded is not None:
@@ -317,7 +318,7 @@ def main() -> None:
         if quota_exhausted.is_set():
             return False
         entry, ep = job
-        client = genai.Client()
+        client = genai.Client(http_options={"timeout": 180_000})
         ok = False
         last_err = None
         for attempt in range(1, args.retries + 2):
