@@ -1,8 +1,8 @@
 # Checkpoint — Tadabbur Hub (Option B)
 
-**Saved:** 2026-12-07 16:38 (+08:00)  
+**Saved:** 2026-12-09 19:59 (+08:00)  
 **Git HEAD:** `main` (clean working tree)  
-**Status:** **114 / 114 Surahs (100% of the Quran)** cataloged with **355** Busy-Mode Ringkasan + Deaf-Mode Timestamped Transkrip files (**100%** of Al-Fatihah, Al-Baqarah, Al-Kahfi, As-Sajdah, Yasin, Ar-Rahman, Al-Mulk, plus all 26 single-episode Surahs & flagship Episode 1 for every Surah). Pushed to GitHub Pages (`https://tadabburquran.github.io`); no background servers running.
+**Status:** **114 / 114 Surahs (100% of the Quran)** and **1,139 / 1,139 cataloged episodes (1,138 unique videos — 100% coverage)** completed with Busy-Mode Ringkasan + Deaf-Mode Timestamped Transkrip files (zero failures, zero missing). Pushed to GitHub Pages (`https://tadabburquran.github.io`); no background servers running.
 
 ---
 
@@ -19,8 +19,8 @@
    - **Missing Surahs:** **0 / 114** *(see `data/reports/extraction_results.md`)*.
 
 3. **Gemini Audio-Only Summary & Timestamped Transcript Pipeline (`scripts/05_generate_summaries.py`)**
-   - Uses `google-genai` (`gemini-3.5-flash-lite` / `gemini-4-hydrogen`) + ephemeral lowest-bitrate audio upload (temp audio + remote Gemini file auto-deleted immediately; zero media retained).
-   - **355 Episodes Summarized & Transcribed** across **114 / 114 Surahs** (`docs/data/summaries/` + `docs/data/transcripts/` + `docs/data/summaries_index.json`, zero failures — including **100%** of Al-Fatihah 17/17, Al-Baqarah 135/135, Al-Kahfi 46/46, As-Sajdah 11/11, Yasin 22/22, Ar-Rahman 6/6, and Al-Mulk 12/12).
+   - Uses `google-genai` (`gemini-3.1-flash-lite` / `gemini-3.5-flash-lite` / `gemini-4-hydrogen`) + ephemeral lowest-bitrate audio upload (temp audio + remote Gemini file auto-deleted immediately; zero media retained).
+   - **1,138 Unique Episodes (1,139 / 1,139 catalog entries — 100%) Summarized & Transcribed** across **114 / 114 Surahs** (`docs/data/summaries/` + `docs/data/transcripts/` + `docs/data/summaries_index.json`, zero failures, all JSON validated).
 
 4. **GitHub Pages Web App (`docs/` + `.github/workflows/deploy.yml`)**
    - 114-Surah Grid with Arabic names, instant search, channel/format filters (including Abu Anas Madani), **Tadabbur Rawak** randomizer button, Bookmarks, Light/Dark mode, and `· Ringkasan & Transkrip` readiness indicator.
@@ -33,5 +33,4 @@
 
 ## Optional Future Enhancements
 1. **Send Permission / Attribution Outreach:** Copy and send the templates in `PERMISSIONS_OUTREACH.md` to ProMedia Tajdid, Firanda Andirja Official, Halaqah Abu Anas Madani, and Suara Sunnah.
-2. **Expand multi-episode summaries (optional):** Currently all **114 / 114 Surahs** have their flagship Episode 1 summarized (`113 / 1,139` episodes total). To summarize additional episodes for any specific multi-episode Surah, run:
-   `.venv/bin/python scripts/05_generate_summaries.py --surah <num> --episodes-per-surah 0 --model gemini-3.5-flash-lite --workers 4`
+2. **Human Verification & Notes:** Review summaries via the admin workflow to mark high-priority Surahs as `verified: true`.
